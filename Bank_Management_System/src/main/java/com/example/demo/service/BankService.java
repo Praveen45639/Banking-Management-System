@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import java.util.Optional;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -27,10 +28,8 @@ public class BankService {
 
 	        Customer customer = customerOpt.get();
 
-	        Bank bank = bankRepo.findAll().stream()
-	                .filter(b -> b.getCustomer().getCid() == cid)
-	                .findFirst()
-	                .orElse(new Bank());
+	        // Create a new transaction log entry (supports ledger history)
+	        Bank bank = new Bank();
 
 	        // Update customer balance
 	        double newBalance = customer.getAccount_balance() + amount;
@@ -57,10 +56,8 @@ public class BankService {
 	            throw new RuntimeException("Insufficient balance");
 	        }
 
-	        Bank bank = bankRepo.findAll().stream()
-	                .filter(b -> b.getCustomer().getCid() == cid)
-	                .findFirst()
-	                .orElse(new Bank());
+	        // Create a new transaction log entry (supports ledger history)
+	        Bank bank = new Bank();
 
 	        // Update customer balance
 	        double newBalance = customer.getAccount_balance() - amount;
@@ -75,6 +72,9 @@ public class BankService {
 	        return bankRepo.save(bank);
 	    }
 	 
+	 public List<Bank> getAll() {
+	     return bankRepo.findAll();
+	 }
 	 
 
 }
